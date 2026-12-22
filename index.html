@@ -512,24 +512,24 @@ button.card:hover .cover.photo img{transform:scale(1.04)}
 {
 /* ===== المحتوى: المشاريع بترتيب ثابت (نفس ترتيب القائمة)، بدون أرقام ===== */
 const PROJECTS = [
-  { name: 'مختبر الكيمياء', topic: 'التجارب العملية', icon: 'tubes', hue: 'pink', link: 'https://drive.google.com/drive/folders/1hTIxnu2MhsuMUnBNVzr22KVOvYDxCoCj' },
-  { name: 'كيمياء بالبحار والمحيطات', topic: 'البيئة البحرية', icon: 'wave', hue: 'lavender', link: 'https://drive.google.com/file/d/1rxRZJ58ekwCs_xWfJbzt5QxHUMb2VYfr/view?usp=drivesdk' },
-  { name: 'الكيمياء النووية', topic: 'الطاقة النووية', icon: 'atom', hue: 'mint', link: 'https://drive.google.com/file/d/1Xb9GlsoQvpK3z1zL9r3W-AKod41zH1el/view?usp=drivesdk' },
-  { name: 'كيمياء شاشات OLED', topic: 'التقنية والمواد', icon: 'screen', hue: 'champagne', link: 'https://drive.google.com/file/d/1QL9D84_PvQRPMIUVoE0scdWzH0d6Sxzl/view?usp=drivesdk' },
+  { name: 'مختبر الكيمياء', topic: 'التجارب العملية', icon: 'tubes', hue: 'pink', video: 'v_lab.mp4', poster: 'p_lab.jpg', dur: '14:17', link: 'https://drive.google.com/drive/folders/1hTIxnu2MhsuMUnBNVzr22KVOvYDxCoCj' },
+  { name: 'كيمياء بالبحار والمحيطات', topic: 'البيئة البحرية', icon: 'wave', hue: 'lavender', video: 'v_seas.mp4', poster: 'p_seas.jpg', dur: '7:50', link: 'https://drive.google.com/file/d/1rxRZJ58ekwCs_xWfJbzt5QxHUMb2VYfr/view?usp=drivesdk' },
+  { name: 'الكيمياء النووية', topic: 'الطاقة النووية', icon: 'atom', hue: 'mint', video: 'v_nuclear.mp4', poster: 'p_nuclear.jpg', dur: '10:40', link: 'https://drive.google.com/file/d/1Xb9GlsoQvpK3z1zL9r3W-AKod41zH1el/view?usp=drivesdk' },
+  { name: 'كيمياء شاشات OLED', topic: 'التقنية والمواد', icon: 'screen', hue: 'champagne', video: 'v_oled.mp4', poster: 'p_oled.jpg', dur: '4:06', link: 'https://drive.google.com/file/d/1QL9D84_PvQRPMIUVoE0scdWzH0d6Sxzl/view?usp=drivesdk' },
   { name: 'الكيمياء والاقتصاد الوطني', topic: 'الصناعة والاقتصاد', icon: 'factory', hue: 'sky', video: 'economy.mp4', poster: 'economy.jpg', dur: '6:28', link: 'https://drive.google.com/file/d/16CCH35vyfNkdMZBuKNXe5X9ki109X8x6/view?usp=drivesdk' },
-  { name: 'الكيمياء البيئية', topic: 'البيئة', icon: 'globe', hue: 'pink', link: 'https://drive.google.com/file/d/14vv2A_YfzMSjwA4voKVbbmhhdPhtDaQt/view?usp=drivesdk' },
-  { name: 'الكيمياء الخضراء', topic: 'الاستدامة', icon: 'leaf', hue: 'lavender', link: 'https://drive.google.com/file/d/18-y8AVx8e3bMkEZacLjmRebp7G8ANtuX/view?usp=drivesdk' },
-  { name: 'الكيمياء الحيوية', topic: 'علوم الحياة', icon: 'dna', hue: 'mint', link: 'https://drive.google.com/file/d/1C2N80mFG1vUox49g08zCi3RjTGLSdOdZ/view?usp=drivesdk' },
-  { name: 'السلامة والأمان والرقابة الإشعاعية الكيميائية', topic: 'السلامة', icon: 'shield', hue: 'champagne', link: 'https://drive.google.com/file/d/1FYvm5NI3VDwxL07Frq-PpNs2k7_K1cAE/view?usp=drivesdk' },
-  { name: 'المعادن الثقيلة في بيئتنا', topic: 'البيئة والصحة', icon: 'metal', hue: 'sky', link: 'https://drive.google.com/file/d/1p4kyAi8ikj0d5tLV3x7Zui3ywcfqoNZK/view?usp=drivesdk' },
-  { name: 'كيمياء التجميل', topic: 'الصحة والجمال', icon: 'beauty', hue: 'pink', link: 'https://drive.google.com/file/d/15ytwTEwyrur7jjwlHb6U8XpmQff1EUX-/view?usp=drivesdk' },
-  { name: 'تحويل النفايات إلى ثروات', topic: 'إعادة التدوير', icon: 'recycle', hue: 'lavender', link: 'https://drive.google.com/file/d/1raFZAYFmAzSqDm6T-MJWQws7c73De26Q/view?usp=drivesdk' },
-  { name: 'كيمياء الفضاء', topic: 'الفضاء', icon: 'planet', hue: 'mint', link: 'https://drive.google.com/file/d/1gmqUcviEBGQaBfIpf1X58YnfAqIrRR70/view?usp=drivesdk' },
-  { name: 'كيمياء الخلايا الشمسية', topic: 'الطاقة المتجددة', icon: 'solar', hue: 'champagne', link: 'https://drive.google.com/file/d/1DnTO9M2fGuntCWzWHVjyYSYM6sqw8QYW/view?usp=drivesdk' },
+  { name: 'الكيمياء البيئية', topic: 'البيئة', icon: 'globe', hue: 'pink', video: 'v_envir.mp4', poster: 'p_envir.jpg', dur: '1:17', link: 'https://drive.google.com/file/d/14vv2A_YfzMSjwA4voKVbbmhhdPhtDaQt/view?usp=drivesdk' },
+  { name: 'الكيمياء الخضراء', topic: 'الاستدامة', icon: 'leaf', hue: 'lavender', video: 'v_green.mp4', poster: 'p_green.jpg', dur: '3:39', link: 'https://drive.google.com/file/d/18-y8AVx8e3bMkEZacLjmRebp7G8ANtuX/view?usp=drivesdk' },
+  { name: 'الكيمياء الحيوية', topic: 'علوم الحياة', icon: 'dna', hue: 'mint', video: 'v_bio.mp4', poster: 'p_bio.jpg', dur: '4:37', link: 'https://drive.google.com/file/d/1C2N80mFG1vUox49g08zCi3RjTGLSdOdZ/view?usp=drivesdk' },
+  { name: 'السلامة والأمان والرقابة الإشعاعية الكيميائية', topic: 'السلامة', icon: 'shield', hue: 'champagne', video: 'v_safety.mp4', poster: 'p_safety.jpg', dur: '5:37', link: 'https://drive.google.com/file/d/1FYvm5NI3VDwxL07Frq-PpNs2k7_K1cAE/view?usp=drivesdk' },
+  { name: 'المعادن الثقيلة في بيئتنا', topic: 'البيئة والصحة', icon: 'metal', hue: 'sky', video: 'v_heavy.mp4', poster: 'p_heavy.jpg', dur: '3:32', link: 'https://drive.google.com/file/d/1p4kyAi8ikj0d5tLV3x7Zui3ywcfqoNZK/view?usp=drivesdk' },
+  { name: 'كيمياء التجميل', topic: 'الصحة والجمال', icon: 'beauty', hue: 'pink', video: 'v_beauty.mp4', poster: 'p_beauty.jpg', dur: '4:12', link: 'https://drive.google.com/file/d/15ytwTEwyrur7jjwlHb6U8XpmQff1EUX-/view?usp=drivesdk' },
+  { name: 'تحويل النفايات إلى ثروات', topic: 'إعادة التدوير', icon: 'recycle', hue: 'lavender', video: 'v_waste.mp4', poster: 'p_waste.jpg', dur: '6:40', link: 'https://drive.google.com/file/d/1raFZAYFmAzSqDm6T-MJWQws7c73De26Q/view?usp=drivesdk' },
+  { name: 'كيمياء الفضاء', topic: 'الفضاء', icon: 'planet', hue: 'mint', video: 'v_space.mp4', poster: 'p_space.jpg', dur: '4:14', link: 'https://drive.google.com/file/d/1gmqUcviEBGQaBfIpf1X58YnfAqIrRR70/view?usp=drivesdk' },
+  { name: 'كيمياء الخلايا الشمسية', topic: 'الطاقة المتجددة', icon: 'solar', hue: 'champagne', video: 'v_solar.mp4', poster: 'p_solar.jpg', dur: '5:00', link: 'https://drive.google.com/file/d/1DnTO9M2fGuntCWzWHVjyYSYM6sqw8QYW/view?usp=drivesdk' },
   { name: 'عندما يصبح تلف المعادن فنًا', topic: 'تآكل المعادن', icon: 'flask', hue: 'sky', link: 'https://drive.google.com/file/d/1ThrEi_oABZnUS29Yl4iH5aR1IqqCH0wz/view?usp=drivesdk' },
-  { name: 'بطاريات الليثيوم', topic: 'تخزين الطاقة', icon: 'solar', hue: 'lavender', link: 'https://drive.google.com/file/d/1a-lNLAlOsHyqZopnrOwZi0Y48EAyoOgN/view?usp=drivesdk' }
+  { name: 'بطاريات الليثيوم', topic: 'تخزين الطاقة', icon: 'solar', hue: 'lavender', video: 'v_battery.mp4', poster: 'p_battery.jpg', dur: '2:46', link: 'https://drive.google.com/file/d/1a-lNLAlOsHyqZopnrOwZi0Y48EAyoOgN/view?usp=drivesdk' }
 ];
-const WATAN = { name: 'عين الوطن الكيميائية', topic: 'فقرة الوطن', img: 'watan.webp', link: 'https://drive.google.com/file/d/1zcAy4c2ls6-5Jr8uWYHchrUaPPuLLo20/view?usp=drivesdk' };
+const WATAN = { name: 'عين الوطن الكيميائية', topic: 'فقرة الوطن', img: 'watan.webp', video: 'v_watan.mp4', poster: 'p_watan.jpg', dur: '6:00', link: 'https://drive.google.com/file/d/1zcAy4c2ls6-5Jr8uWYHchrUaPPuLLo20/view?usp=drivesdk' };
 const EMPTY_SLOTS = 0;   // كل المشاريع وصلت
 const LINKS = { vote: '', board: '' };   // رابط التصويت ورابط كلمات المعلمات
 const INTRO = [
@@ -1027,7 +1027,8 @@ function unloadVideo() {
 }
 /* الضغط على أي مكان في صورة العرض يفتح Google Drive مثل زر المشاهدة */
 $('vcard').addEventListener('click', e => {
-  if (e.target.closest('a,#vplay,video,iframe') || $('vcard').dataset.vid) return;
+  if (e.target.closest('a,#vplay,video,iframe')) return;
+  if ($('vcard').dataset.vid) { const b = $('vplay'); if (b && !$('vcard').classList.contains('playing')) b.click(); return; }   // فيديو من ملفات الموقع: الضغط على الصورة يشغّله
   const a = $('vposter').querySelector('a.ring'); if (a) a.click();
 });
 /* زر «تشغيل العرض»: الفيديو يشتغل داخل الإطار نفسه، وما يرجع للقائمة إلا لو ضغطتوا الرجوع */
