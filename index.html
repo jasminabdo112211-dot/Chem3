@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FEFBFB">
 <title>مشاريع كيمياء 3</title>
 <meta name="claude:search" content="A formal Arabic microsite presenting a school's chemistry class projects made with AI tools. Visitors move between screens with buttons: a title screen with realistic glass flasks of light pink, lavender, mint and powder-blue liquids glowing softly above a slowly moving ribbon of project names, an intro where a cartoon student in a lab coat explains the projects with voice and captions, a gallery of rounded-square pastel project badges with gold rings that each open into a framed video page, and a deep indigo thank-you screen with a glowing pink and lavender molecule. Soft pink-white pages with clusters of pastel hexagons in the corners, like molecules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +14,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{background:var(--bg)}html.greenon,body.greenon{background:#0A3526}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;line-height:1.3;margin:0}
 button,a.btn{font:inherit;cursor:pointer}
@@ -596,7 +598,8 @@ function setScreen(id, old) {
   if (old) $('home').classList.add('seen');
   SCREENS.forEach(s => { $(s).classList.toggle('on', s === id); $(s).classList.toggle('was', s === old); });
   $(id).scrollTop = id === 'projects' && old === 'project' ? projScroll : 0; cur = id;
-  $('project').classList.toggle('green', curP < 0); document.body.classList.toggle('greenon', id === 'watan' || (id === 'project' && curP < 0));
+  $('project').classList.toggle('green', curP < 0); const gOn = id === 'watan' || (id === 'project' && curP < 0); document.body.classList.toggle('greenon', gOn); document.documentElement.classList.toggle('greenon', gOn);
+  { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', gOn ? '#0A3526' : '#FEFBFB'); }   // لون شريط Safari يتبع الصفحة: أخضر في فقرة الوطن بس
   if (id === 'watan' && old === 'intro') tribute(); else if (id !== 'watan') endTribute(true);
   $('wcard').classList.remove('shone'); if (id === 'watan' && old !== 'intro') requestAnimationFrame(() => $('wcard').classList.add('shone'));
   const step = id === 'project' ? (curP < 0 ? 'watan' : 'projects') : id; $('sname').textContent = NAMES[ORDER.indexOf(step)];
