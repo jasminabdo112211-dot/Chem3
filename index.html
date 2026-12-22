@@ -984,7 +984,7 @@ $('list').addEventListener('click', e => {
 $('wcard').addEventListener('click', () => { if (busy || cur !== 'watan') return; curP = -1; go('project', $('wcard')); });
 
 /* ===== صفحة المشروع: الفيديو يشتغل داخل الإطار (برا Claude)، أو زر يفتحه في الدرايف ===== */
-let EMBED_OK = OUTSIDE;
+let EMBED_OK = false;   // العروض تفتح في Google Drive، ما تنعرض داخل الموقع
 /* لو الصفحة منعت عرض مواقع ثانية داخلها، نرجع لزر يفتح الدرايف */
 document.addEventListener('securitypolicyviolation', e => { if (/frame|child/.test(e.violatedDirective) && EMBED_OK) { EMBED_OK = false; if (cur === 'project') fillProject(curP); } });
 function embedUrl(u) {   // رابط العرض داخل الصفحة، من رابط الدرايف أو العروض أو يوتيوب
@@ -1025,6 +1025,11 @@ function unloadVideo() {
   v.pause(); v.classList.remove('on'); $('vposter').classList.remove('off'); $('vcard').classList.remove('playing');
   if (v.getAttribute('src')) { v.removeAttribute('src'); v.removeAttribute('poster'); v.load(); }
 }
+/* الضغط على أي مكان في صورة العرض يفتح Google Drive مثل زر المشاهدة */
+$('vcard').addEventListener('click', e => {
+  if (e.target.closest('a,#vplay,video,iframe') || $('vcard').dataset.vid) return;
+  const a = $('vposter').querySelector('a.ring'); if (a) a.click();
+});
 /* زر «تشغيل العرض»: الفيديو يشتغل داخل الإطار نفسه، وما يرجع للقائمة إلا لو ضغطتوا الرجوع */
 $('vcard').addEventListener('click', e => {
   if (!e.target.closest('#vplay')) return;
