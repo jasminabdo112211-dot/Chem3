@@ -14,7 +14,15 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-html{background:var(--bg)}html.greenon,body.greenon{background:#0A3526}
+html{background:var(--bg)}
+/* شريطين مخفيين عند حافة الشاشة: Safari في الآيفون ياخذ لون شريطه منهم، فيتغير مع كل صفحة */
+.edgebar{position:fixed;left:0;right:0;height:12px;z-index:9999;pointer-events:none;background:#FEFBFB;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+.edgebar.t{top:0}.edgebar.b{bottom:0}
+body:has(#watan.on) .edgebar.t,body:has(#project.on.green) .edgebar.t{background:#1B6A48}
+body:has(#watan.on) .edgebar.b,body:has(#project.on.green) .edgebar.b{background:#0A3526}
+body:has(#thanks.on) .edgebar.t{background:#3A348B}
+body:has(#thanks.on) .edgebar.b{background:#1B1750}
+body:has(#trib.on) .edgebar{background:#05241A}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;line-height:1.3;margin:0}
 button,a.btn{font:inherit;cursor:pointer}
@@ -598,7 +606,7 @@ function setScreen(id, old) {
   if (old) $('home').classList.add('seen');
   SCREENS.forEach(s => { $(s).classList.toggle('on', s === id); $(s).classList.toggle('was', s === old); });
   $(id).scrollTop = id === 'projects' && old === 'project' ? projScroll : 0; cur = id;
-  $('project').classList.toggle('green', curP < 0); const gOn = id === 'watan' || (id === 'project' && curP < 0); document.body.classList.toggle('greenon', gOn); document.documentElement.classList.toggle('greenon', gOn);
+  $('project').classList.toggle('green', curP < 0); const gOn = id === 'watan' || (id === 'project' && curP < 0); document.body.classList.toggle('greenon', gOn);
   { const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', gOn ? '#0A3526' : '#FEFBFB'); }   // لون شريط Safari يتبع الصفحة: أخضر في فقرة الوطن بس
   if (id === 'watan' && old === 'intro') tribute(); else if (id !== 'watan') endTribute(true);
   $('wcard').classList.remove('shone'); if (id === 'watan' && old !== 'intro') requestAnimationFrame(() => $('wcard').classList.add('shone'));
@@ -1143,5 +1151,6 @@ go(location.hash.slice(1) || 'home');
 .wtitle{font-size:clamp(38px,7.4vw,64px)}
 
 </style>
+<div class="edgebar t" aria-hidden="true"></div><div class="edgebar b" aria-hidden="true"></div>
 </body>
 </html>
